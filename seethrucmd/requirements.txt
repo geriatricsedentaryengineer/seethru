@@ -1,0 +1,9 @@
+numpy
+opencv-python
+pygame>=2.1
+PyOpenGL
+mediapipe
+# optional: monocular depth for images (without these the picture stays flat behind the glass)
+torch
+transformers
+pillow
