@@ -1,10 +1,10 @@
 # SeeThru
 
-**Turn your screen into a window.** SeeThru uses your webcam to follow your head and redraws a photo from your exact viewpoint, so the screen behaves like a pane of glass looking into a real 3D scene. Lean left and you see more of the right side. Move closer and the view widens. Near objects slide across far ones.
+**Turn your screen into a window.** SeeThru uses your webcam to follow your head and redraws a photo from your exact viewpoint, so the screen behaves like a pane of glass looking into a real 3D scene.
 
-It is inspired by Johnny Lee's 2007 *Head Tracking for Desktop VR Displays using the Wii Remote*, but uses computer vision in the browser instead of a Wii remote. It works with **any image** and runs on phones, tablets and laptops.
+It is inspired by Johnny Lee's 2007 *Head Tracking for Desktop VR Displays using the Wii Remote*, but uses computer vision in the browser instead of a Wii remote.
 
-**▶ Live demo:** `https://<username>.github.io/SeeThru/`
+**▶ Live demo:** `https://geriatricsedentaryengineer.github.io/seethru/`
 
 > Tip: **close one eye**, or film the screen with another phone. With both eyes open, your brain can tell the screen is flat.
 
@@ -36,32 +36,6 @@ No camera? Press **Try without camera**. You can move the mouse and scroll, or d
 - Set **Screen diagonal** to your real screen size. Phones, tablets and laptops start from sensible guesses.
 - Set **Pupil distance** if you know it (it's on glasses prescriptions; 6.3 cm is average).
 - **Calibrate:** put your eyes exactly at the calibration distance from the screen (60 cm for a laptop, 35 cm for a phone) and press **Calibrate**. Settings are remembered in your browser.
-
----
-
-## Deploy on GitHub Pages
-
-1. Create a GitHub repository named **`SeeThru`** and push this folder to the `main` branch, with `stadium.jpg` in the root:
-   ```bash
-   git init && git add . && git commit -m "SeeThru"
-   git branch -M main
-   git remote add origin https://github.com/<username>/SeeThru.git
-   git push -u origin main
-   ```
-2. On GitHub, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. The included workflow (`.github/workflows/pages.yml`) publishes the site on every push. When it finishes, the site is live at `https://<username>.github.io/SeeThru/`.
-
-*Alternative:* choose **Deploy from a branch → `main` / root** instead. Everything uses relative paths, so it also works as-is from any sub-path.
-
-GitHub Pages serves over HTTPS, which browsers require for camera access. To test locally, run `python -m http.server 8000` and open `http://localhost:8000` (localhost is allowed too).
-
-### Optional: instant start for the stadium (recommended)
-
-Without a depth map, the first visitor's browser downloads a small depth model (about 25 MB, cached afterwards) and estimates depth in a few seconds. To skip that step, commit a precomputed **`stadium.depth.png`** next to `stadium.jpg`. Either:
-- open the site, wait for "3D ready", then choose **Settings → Download depth map (PNG)** and commit the file, or
-- run `pip install torch transformers pillow numpy && python tools/make_depth.py stadium.jpg`.
-
-To change the default image, edit `DEFAULT_IMAGE` and `DEFAULT_DEPTH` at the top of `js/main.js`.
 
 ---
 
@@ -113,10 +87,6 @@ SeeThru/
 There is no build step. Libraries load from the jsDelivr CDN: three.js 0.170, MediaPipe Tasks Vision 0.10.14 and transformers.js 3.0.2.
 
 ---
-
-## Browser support
-
-The latest Chrome, Edge, Firefox and Safari work, on desktop, Android and iOS 16.4+. SeeThru needs WebGL 2 and camera access over HTTPS. On iPhone, Safari doesn't allow fullscreen for web pages; use **Share → Add to Home Screen** for a nearly full-screen view.
 
 ## Troubleshooting
 
