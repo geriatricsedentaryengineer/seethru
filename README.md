@@ -38,6 +38,7 @@ No camera? Press **Try without camera**. You can move the mouse and scroll, or d
 - **Calibrate:** put your eyes exactly at the calibration distance from the screen (60 cm for a laptop, 35 cm for a phone) and press **Calibrate**. Settings are remembered in your browser.
 
 or use [seethrucmd](https://github.com/geriatricsedentaryengineer/seethru/tree/main/seethrucmd) for terminal run
+
 ---
 
 ## How it works
