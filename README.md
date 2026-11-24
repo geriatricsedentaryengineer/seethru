@@ -115,4 +115,7 @@ Everything runs locally in your browser. Camera frames and your photos are never
 - S. Niklaus et al., *3D Ken Burns Effect from a Single Image*, ACM TOG 2019.
 - R. E. Kalman, *A New Approach to Linear Filtering and Prediction Problems*, 1960.
 
+## License
+MIT
+
 Model licences: Depth-Anything-V2-Small and MediaPipe Face Landmarker are Apache-2.0. The Base and Large Depth-Anything-V2 models are CC-BY-NC-4.0.
