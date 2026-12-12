@@ -4,9 +4,8 @@
 
 It is inspired by Johnny Lee's 2007 *Head Tracking for Desktop VR Displays using the Wii Remote*, but uses computer vision in the browser instead of a Wii remote.
 
-**▶ Live demo:** `https://geriatricsedentaryengineer.github.io/seethru/`
+**Live demo:** `https://geriatricsedentaryengineer.github.io/seethru/`
 
-> Tip: **close one eye**, or film the screen with another phone. With both eyes open, your brain can tell the screen is flat.
 
 ---
 
@@ -22,7 +21,7 @@ It is inspired by Johnny Lee's 2007 *Head Tracking for Desktop VR Displays using
    - **Render for**: centre, left eye or right eye.
    - **Calibrate**: improves accuracy for your camera.
 
-No camera? Press **Try without camera**. You can move the mouse and scroll, or drag, pinch or tilt a phone.
+Press **Try without camera**. You can move the mouse and scroll, or drag, pinch or tilt a phone.
 
 | Keyboard (desktop) | Action |
 |---|---|
@@ -62,31 +61,6 @@ webcam ─► MediaPipe face landmarks ─► eye position in cm ─► Kalman f
 4. **Edges between near and far objects.** The near layer is cut where depth jumps sharply. A background layer behind it is pushed back and filled with colour taken only from the farther side, so revealed areas look plausible instead of smeared.
 5. **The screen always stays full.** The image continues past its edges as a mirrored copy that blurs farther out, done on the GPU. The 3D surface reaches wide enough that every line of sight through the window hits it from any allowed head position, so you never see black.
 6. **Window projection.** The view is projected through the *physical* screen rectangle from your eye position (Kooima's "Generalized Perspective Projection"). The scene stays fixed in space behind the glass, exactly like a real window. In a desktop browser window that isn't fullscreen, the window follows where the browser sits on your screen.
-
----
-
-## Project structure
-
-```
-SeeThru/
-├── index.html               # page, UI
-├── stadium.jpg              # default image (add yours)
-├── stadium.depth.png        # optional precomputed depth (instant start)
-├── css/style.css            # responsive layout (phone → desktop, safe areas)
-├── js/
-│   ├── main.js              # app wiring: UI, image loading, tracking → render loop
-│   ├── tracker.js           # webcam + MediaPipe → eye positions in cm, calibration
-│   ├── kalman.js            # constant-velocity Kalman filter
-│   ├── scene.js             # three.js window scene: wide-angle mesh, layers, edge shader
-│   ├── depth.js             # depth PNG loading / in-browser Depth Anything / normalisation
-│   ├── imageproc.js         # blur, erode, push-pull fill, resampling, layer building
-│   └── settings.js          # device presets, saved settings, physical screen geometry
-├── tools/make_depth.py      # precompute depth maps offline
-├── desktop/                 # native Python version (pygame + OpenGL), see desktop/README.md
-└── .github/workflows/pages.yml
-```
-
-There is no build step. Libraries load from the jsDelivr CDN: three.js 0.170, MediaPipe Tasks Vision 0.10.14 and transformers.js 3.0.2.
 
 ---
 
